@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}Catálogo de Productos | Super Tienda{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <!-- Encabezado de sección -->
+    <div class="mb-10 flex flex-col gap-3 border-b border-slate-200 pb-6 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <p class="text-xs font-semibold tracking-wider text-amber-700 uppercase">
+                Super Tienda
+            </p>
+            <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">
+                Catálogo de Productos
+            </h1>
+            <p class="mt-1.5 text-sm text-slate-600">
+                Consulta precios vigentes, marcas y disponibilidad en inventario.
+            </p>
+        </div>
+
+        {% if products %}
+            <p class="inline-flex w-fit items-center rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs">
+                {{ products|length }} producto{{ products|length|pluralize }} encontrado{{ products|length|pluralize }}
+            </p>
+        {% endif %}
+    </div>
+
+    <!-- Grilla de productos -->
+    <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {% for product in products %}
+            <article class="group flex flex-col overflow-hidden rounded-xl border border-slate-200/90 bg-white shadow-xs transition duration-200 hover:-translate-y-0.5 hover:shadow-md">
+                <!-- Imagen + Badge semántico de estado -->
+                <div class="relative overflow-hidden bg-slate-100">
+                    {% if product.image %}
+                        <img
+                            src="{{ product.image.url }}"
+                            alt="{{ product.name }}"
+                            loading="lazy"
+                            class="h-64 w-full object-cover transition duration-500 group-hover:scale-105 sm:h-72 {% if not product.has_stock or not product.is_available %}opacity-75 grayscale-[25%]{% endif %}"
+                        >
+                    {% else %}
+                        <div class="flex h-64 flex-col items-center justify-center gap-2 bg-slate-100 text-slate-400 sm:h-72">
+                            <svg class="h-10 w-10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16l5-5a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L21 15M4 5h16a1 1 0 011 1v12a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1z" />
+                            </svg>
+                            <span class="text-xs font-medium text-slate-500">Sin imagen disponible</span>
+                        </div>
+                    {% endif %}
+
+                    <div class="absolute top-3 left-3">
+                        {% if not product.is_available %}
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-900/85 px-3 py-1 text-xs font-semibold text-white backdrop-blur-xs">
+                                <span class="h-1.5 w-1.5 rounded-full bg-slate-400" aria-hidden="true"></span>
+                                No disponible
+                            </span>
+                        {% elif product.has_stock %}
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-50/95 px-3 py-1 text-xs font-semibold text-emerald-800 ring-1 ring-emerald-600/25 backdrop-blur-xs">
+                                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+                                Disponible
+                            </span>
+                        {% else %}
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-rose-50/95 px-3 py-1 text-xs font-semibold text-rose-800 ring-1 ring-rose-600/25 backdrop-blur-xs">
+                                <span class="h-1.5 w-1.5 rounded-full bg-rose-500" aria-hidden="true"></span>
+                                Agotado
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Contenido de la tarjeta -->
+                <div class="flex flex-1 flex-col p-6">
+                    <!-- Metadatos: marca y código -->
+                    <div class="flex items-center justify-between gap-2 text-xs">
+                        <span class="font-semibold tracking-wider text-amber-700 uppercase">
+                            {{ product.brand }}
+                        </span>
+                        <span class="font-mono text-slate-400">
+                            #{{ product.code }}
+                        </span>
+                    </div>
+
+                    <!-- Nombre del producto -->
+                    <h2 class="mt-2 text-lg font-bold leading-snug text-slate-900">
+                        {{ product.name }}
+                    </h2>
+
+                    <!-- Precio y existencias -->
+                    <div class="mt-4 flex items-baseline justify-between gap-3 border-t border-slate-100 pt-4">
+                        <p class="text-2xl font-extrabold tracking-tight text-slate-900">
+                            Q{{ product.sale_price }}
+                        </p>
+
+                        {% if product.has_stock %}
+                            <span class="text-xs font-medium text-emerald-700">
+                                {{ product.stock }} en existencia
+                            </span>
+                        {% else %}
+                            <span class="text-xs font-medium text-rose-700">
+                                Sin existencias
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Acción principal -->
+                    <div class="mt-auto pt-5">
+                        <button
+                            type="button"
+                            class="inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2 {% if product.has_stock and product.is_available %}bg-amber-400 text-slate-950 shadow-xs hover:bg-amber-500 active:scale-[0.99] cursor-pointer{% else %}cursor-not-allowed border border-slate-200 bg-slate-100 text-slate-400{% endif %}"
+                            {% if not product.has_stock or not product.is_available %}disabled{% endif %}
+                        >
+                            {% if product.has_stock and product.is_available %}
+                                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z" />
+                                </svg>
+                                <span>Agregar al pedido</span>
+                            {% elif not product.is_available %}
+                                <span>No disponible</span>
+                            {% else %}
+                                <span>Sin existencias</span>
+                            {% endif %}
+                        </button>
+                    </div>
+                </div>
+            </article>
+        {% empty %}
+            <div
+                role="alert"
+                class="col-span-full rounded-xl border border-amber-200 bg-amber-50 px-6 py-12 text-center"
+            >
+                <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                    </svg>
+                </div>
+                <h2 class="mt-4 text-base font-bold text-slate-900">
+                    No hay productos registrados
+                </h2>
+                <p class="mt-1 text-sm text-slate-600">
+                    Aún no hay artículos disponibles en el catálogo. Vuelve pronto para ver nuestras novedades.
+                </p>
+                <a
+                    href="{% url 'home' %}"
+                    class="mt-5 inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+                >
+                    Volver al inicio
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}
