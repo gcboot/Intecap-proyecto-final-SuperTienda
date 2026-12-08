@@ -38,18 +38,20 @@
                     </a>
                 </li>
                 <li>
-                    {# 11.2 Listado de comentarios recibidos - TODO: url 'comment_list' #}
+                    {# 11.2 Listado de comentarios recibidos #}
                     <a
-                        href="#"
-                        class="text-slate-600 transition hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
+                        href="{% url 'comment_list' %}"
+                        {% if request.resolver_match.url_name == 'comment_list' %}aria-current="page"{% endif %}
+                        class="{% if request.resolver_match.url_name == 'comment_list' %}font-semibold text-slate-900 underline decoration-amber-400 decoration-2 underline-offset-8{% else %}text-slate-600 hover:text-slate-900{% endif %} transition focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
                     >
                         Comentarios
                     </a>
                 </li>
                 <li>
-                    {# 11.3 Formulario para enviar comentarios - TODO: url 'comment_create' #}
+                    {# 11.3 Formulario para enviar comentarios #}
                     <a
-                        href="#"
+                        href="{% url 'comment_create' %}"
+                        {% if request.resolver_match.url_name == 'comment_create' %}aria-current="page"{% endif %}
                         class="inline-flex items-center rounded-lg bg-amber-400 px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-amber-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
                     >
                         Enviar comentario
@@ -97,15 +99,20 @@
                 </a>
             </li>
             <li>
-                {# 11.2 Listado de comentarios recibidos - TODO: url 'comment_list' #}
-                <a href="#" class="block rounded-lg px-3 py-2 text-slate-700 transition hover:bg-slate-100 hover:text-slate-900">
+                {# 11.2 Listado de comentarios recibidos #}
+                <a
+                    href="{% url 'comment_list' %}"
+                    {% if request.resolver_match.url_name == 'comment_list' %}aria-current="page"{% endif %}
+                    class="block rounded-lg px-3 py-2 transition {% if request.resolver_match.url_name == 'comment_list' %}bg-amber-50 font-semibold text-amber-900{% else %}text-slate-700 hover:bg-slate-100 hover:text-slate-900{% endif %}"
+                >
                     Comentarios recibidos
                 </a>
             </li>
             <li class="pt-1">
-                {# 11.3 Formulario para enviar comentarios - TODO: url 'comment_create' #}
+                {# 11.3 Formulario para enviar comentarios #}
                 <a
-                    href="#"
+                    href="{% url 'comment_create' %}"
+                    {% if request.resolver_match.url_name == 'comment_create' %}aria-current="page"{% endif %}
                     class="block rounded-lg bg-amber-400 px-3 py-2.5 text-center font-semibold text-slate-950 transition hover:bg-amber-500"
                 >
                     Enviar comentario

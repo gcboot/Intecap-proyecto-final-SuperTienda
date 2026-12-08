@@ -23,6 +23,14 @@ class Product(models.Model):
         verbose_name="Marca",
     )
 
+    presentation = models.CharField(
+        max_length=100,
+        blank=True,
+        default="",
+        verbose_name="Presentación",
+        help_text="Ej. Unidad, Caja 12 u., Bolsa 1 lb, Botella 500 ml.",
+    )
+
     purchase_cost = models.DecimalField(
         max_digits=10,
         decimal_places=2,
@@ -77,7 +85,8 @@ class Product(models.Model):
         ordering = ["name"]
 
     def __str__(self):
-        return f"{self.code} ({self.name})"
+        presentation = f" - {self.presentation}" if self.presentation else ""
+        return f"{self.code} | {self.name}{presentation}"
 
     @property
     def is_available(self) -> bool:

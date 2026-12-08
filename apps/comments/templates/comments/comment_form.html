@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block title %}Enviar comentario | Super Tienda{% endblock %}
+
+{% block content %}
+<section class="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
+    <div class="mb-8">
+        <a
+            href="{% url 'comment_list' %}"
+            class="inline-flex items-center text-sm font-medium text-slate-600 transition hover:text-slate-900"
+        >
+            &larr; Ver comentarios recibidos
+        </a>
+        <p class="mt-4 text-xs font-semibold tracking-wider text-amber-700 uppercase">
+            Tu opinión cuenta
+        </p>
+        <h1 class="mt-1 text-3xl font-extrabold tracking-tight text-slate-900">
+            Enviar un comentario
+        </h1>
+        <p class="mt-1.5 text-sm text-slate-600">
+            Califica nuestro servicio de 1 a 5 estrellas y comparte tu experiencia. Tu nombre es completamente opcional.
+        </p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+        {% crispy form %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    (function () {
+        const widget = document.getElementById("star-rating-widget");
+        const wrapper = document.getElementById("rating-field-wrapper");
+        const label = document.getElementById("star-rating-label");
+        if (!widget || !wrapper) return;
+
+        const radios = Array.from(wrapper.querySelectorAll('input[type="radio"][name="rating"]'));
+        const buttons = Array.from(widget.querySelectorAll(".star-btn"));
+        const ratingDescriptions = {
+            1: "1 estrella — Muy malo",
+            2: "2 estrellas — Regular",
+            3: "3 estrellas — Bueno",
+            4: "4 estrellas — Muy bueno",
+            5: "5 estrellas — Excelente",
+        };
+
+        if (!radios.length || !buttons.length) return;
+
+        // Ocultar los radios visuales nativos y mostrar el selector interactivo de estrellas
+        const radioContainer = wrapper.querySelector("#div_id_rating > div");
+        if (radioContainer) {
+            radioContainer.classList.add("sr-only");
+        }
+        widget.classList.remove("hidden");
+
+        // Colocar el widget justo debajo del label del campo rating
+        const ratingFieldDiv = wrapper.querySelector("#div_id_rating");
+        const ratingLabel = ratingFieldDiv ? ratingFieldDiv.querySelector("label") : null;
+        if (ratingLabel && ratingLabel.parentNode) {
+            ratingLabel.insertAdjacentElement("afterend", widget);
+        }
+
+        function getSelectedValue() {
+            const checked = radios.find((radio) => radio.checked);
+            return checked ? Number(checked.value) : 5;
+        }
+
+        function paintStars(value) {
+            buttons.forEach((btn) => {
+                const starValue = Number(btn.dataset.star);
+                const isActive = starValue <= value;
+                btn.classList.toggle("text-amber-400", isActive);
+                btn.classList.toggle("text-slate-300", !isActive);
+                btn.setAttribute("aria-checked", String(starValue === getSelectedValue()));
+            });
+            if (label) {
+                label.textContent = ratingDescriptions[value] || "";
+            }
+        }
+
+        buttons.forEach((btn) => {
+            const starValue = Number(btn.dataset.star);
+            btn.addEventListener("mouseenter", () => paintStars(starValue));
+            btn.addEventListener("focus", () => paintStars(starValue));
+            btn.addEventListener("click", () => {
+                const targetRadio = radios.find((r) => Number(r.value) === starValue);
+                if (targetRadio) {
+                    targetRadio.checked = true;
+                    targetRadio.dispatchEvent(new Event("change", { bubbles: true }));
+                }
+                paintStars(starValue);
+            });
+        });
+
+        widget.addEventListener("mouseleave", () => paintStars(getSelectedValue()));
+        radios.forEach((radio) => {
+            radio.addEventListener("change", () => paintStars(getSelectedValue()));
+        });
+
+        paintStars(getSelectedValue());
+    })();
+</script>
+{% endblock %}

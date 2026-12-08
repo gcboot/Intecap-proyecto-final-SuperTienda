@@ -83,6 +83,11 @@
                     <h2 class="mt-2 text-lg font-bold leading-snug text-slate-900">
                         {{ product.name }}
                     </h2>
+                    {% if product.presentation %}
+                        <p class="mt-1 text-xs font-medium text-slate-500">
+                            Presentación: {{ product.presentation }}
+                        </p>
+                    {% endif %}
 
                     <!-- Precio y existencias -->
                     <div class="mt-4 flex items-baseline justify-between gap-3 border-t border-slate-100 pt-4">
