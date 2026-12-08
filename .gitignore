@@ -11,6 +11,10 @@ db.sqlite3
 db.sqlite3-journal
 media
 
+.migrations/
+
+caso_registro_de_ventas_para_supertienda.md
+
 # MEDIA FILES
 media/
 staticfiles/
