@@ -1,7 +1,5 @@
 # Guía Rápida de Uso — Supertienda
 
-*(Corresponde al Inciso 13 del caso de estudio)*
-
 ## 1. Puesta en Marcha
 
 ### Opción A: Producción en VPS (Docker + Nginx Balanceador + Nginx Principal)
@@ -50,12 +48,13 @@ flowchart LR
 
     Admin --> People["Personas: Clientes y Vendedores"]
     Admin --> Inventory["Inventario: Productos"]
-    Admin --> Sales["Procedimientos: Ventas, Detalles e Intentos Agotados"]
+    Admin --> Sales["Procedimientos: Ventas, Detalles y Productos Agotados"]
     Admin --> CommentsAdm["Comentarios"]
     Admin --> Theme["Admin Interface: Temas Visuales"]
 
     Sales --> InvoicePDF["Botón: Factura PDF (Individual)"]
     Sales --> BulkPDF["Acción: Informe PDF de Ventas Seleccionadas"]
+    Sales --> MonthlyOOSPDF["Botón / Acción: Informe PDF de Agotados por Mes"]
 ```
 
 ---
@@ -103,3 +102,20 @@ flowchart LR
 
 ### Regla de Integridad Referencial
 Si intenta eliminar un **Cliente**, **Vendedor**, **Producto** o **Venta** que tenga registros asociados, el sistema bloqueará la eliminación automáticamente (`PROTECT`) y mostrará un aviso explicativo sin pérdida de datos.
+
+---
+
+## 5. Capturas de Pantalla de Referencia
+
+Colocar las capturas de la aplicación desplegada dentro de `docs/img/` con los nombres sugeridos para visualizarlas directamente en esta guía:
+
+| Sección | Archivo sugerido |
+| :--- | :--- |
+| Página principal pública | `docs/img/01_inicio.png` |
+| Catálogo público de productos | `docs/img/02_catalogo_productos.png` |
+| Listado y formulario de comentarios | `docs/img/03_comentarios.png` |
+| Panel administrativo (tema personalizado) | `docs/img/04_admin_panel.png` |
+| Registro de venta con producto agotado | `docs/img/05_registro_venta.png` |
+| Factura PDF individual (incluyendo agotado en Q 0.00) | `docs/img/06_factura_pdf.png` |
+| Informe PDF de ventas seleccionadas | `docs/img/07_ventas_seleccionadas_pdf.png` |
+| Informe PDF mensual de productos agotados | `docs/img/08_agotados_mensual_pdf.png` |

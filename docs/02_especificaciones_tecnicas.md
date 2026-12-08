@@ -1,7 +1,5 @@
 # Especificaciones Técnicas — Supertienda
 
-*(Corresponde al Inciso 3 del caso de estudio)*
-
 ## 3.1. Lenguaje de Programación
 * **Python 3.13 / 3.14** con tipado estático (`type hints`) y principios de Clean Code.
 

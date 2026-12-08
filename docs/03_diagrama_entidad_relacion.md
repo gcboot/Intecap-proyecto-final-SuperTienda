@@ -1,7 +1,5 @@
 # Diagrama de Entidad-Relación — Supertienda
 
-*(Corresponde al Inciso 4 del caso de estudio)*
-
 ## Justificación de la Nomenclatura Elegida
 Se eligió la **notación Crow's Foot (Pata de Gallo)** por las siguientes razones técnicas:
 1. **Legibilidad inmediata de cardinalidad y opcionalidad:** Permite distinguir visualmente relaciones `1:N` obligatorias (`||--o{`) frente a opcionales (`|o--o{`) de un solo vistazo.
@@ -17,9 +15,9 @@ erDiagram
     SALE ||--o{ SALE_DETAIL : "contiene (PROTECT)"
     PRODUCT ||--o{ SALE_DETAIL : "se vende en (PROTECT)"
 
-    PRODUCT ||--o{ OUT_OF_STOCK_ATTEMPT : "registra intentos (PROTECT)"
-    SALE |o--o{ OUT_OF_STOCK_ATTEMPT : "asocia opcionalmente (PROTECT)"
-    SELLER |o--o{ OUT_OF_STOCK_ATTEMPT : "intenta (PROTECT)"
+    PRODUCT ||--o{ OUT_OF_STOCK_ATTEMPT : "registra agotado (PROTECT)"
+    SALE |o--o{ OUT_OF_STOCK_ATTEMPT : "incluye en Q 0.00 (PROTECT)"
+    SELLER |o--o{ OUT_OF_STOCK_ATTEMPT : "atiende (PROTECT)"
     CUSTOMER |o--o{ OUT_OF_STOCK_ATTEMPT : "solicita (PROTECT)"
 
     AUTH_USER |o--o{ PRODUCT : "crea (SET_NULL)"
@@ -118,4 +116,4 @@ erDiagram
 
 ## Notas de Integridad Referencial
 * **Protección contra borrado (`on_delete=models.PROTECT`):** Aplicada en todas las relaciones de negocio (`SALE.customer_id`, `SALE.seller_id`, `SALE_DETAIL.sale_id`, `SALE_DETAIL.product_id`, y las referencias de negocio en `OUT_OF_STOCK_ATTEMPT`). Ningún registro relacionado puede ser eliminado.
-* **Separación de responsabilidades:** Los intentos de compra sobre productos agotados se registran en `OUT_OF_STOCK_ATTEMPT` dentro de la app `Procedimientos` (`apps.sales`) y **no** como una columna en `PRODUCT`, preservando la normalización y la trazabilidad histórica por fecha, cantidad y producto.
+* **Separación de responsabilidades:** Los productos agotados y ventas perdidas (unidades solicitadas, precio unitario y monto perdido) se almacenan en `OUT_OF_STOCK_ATTEMPT` dentro de la app `Procedimientos` (`apps.sales`) y **no** como un campo en `PRODUCT`, preservando la normalización, el análisis mensual y su inclusión informativa en `Q 0.00` en la factura de cada venta.
