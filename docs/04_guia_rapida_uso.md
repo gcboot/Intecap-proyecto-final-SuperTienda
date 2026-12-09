@@ -68,6 +68,13 @@ flowchart LR
 
 ## 4. Uso del Sitio Administrativo por Rol
 
+### Credenciales para Evaluación
+
+| Rol | Usuario | Contraseña |
+| :--- | :--- | :--- |
+| Supervisor | `ingsup` | `Ventas1234@` |
+| Vendedor | `vendedor` | `Ventas1234@` |
+
 ### Configuración de Usuarios
 1. Ingrese al panel administrativo mediante el enlace **Acceso administrativo** y autentíquese como administrador/supervisor.
 2. Vaya a **Autenticación y autorización -> Usuarios** y asigne al usuario:
@@ -107,15 +114,15 @@ Si intenta eliminar un **Cliente**, **Vendedor**, **Producto** o **Venta** que t
 
 ## 5. Capturas de Pantalla de Referencia
 
-Colocar las capturas de la aplicación desplegada dentro de `docs/img/` con los nombres sugeridos para visualizarlas directamente en esta guía:
+
 
 | Sección | Archivo sugerido |
 | :--- | :--- |
-| Página principal pública | `docs/img/01_inicio.png` |
-| Catálogo público de productos | `docs/img/02_catalogo_productos.png` |
-| Listado y formulario de comentarios | `docs/img/03_comentarios.png` |
-| Panel administrativo (tema personalizado) | `docs/img/04_admin_panel.png` |
-| Registro de venta con producto agotado | `docs/img/05_registro_venta.png` |
-| Factura PDF individual (incluyendo agotado en Q 0.00) | `docs/img/06_factura_pdf.png` |
-| Informe PDF de ventas seleccionadas | `docs/img/07_ventas_seleccionadas_pdf.png` |
-| Informe PDF mensual de productos agotados | `docs/img/08_agotados_mensual_pdf.png` |
+| Página principal pública | ![Página principal pública](img/01_inicio.png) |
+| Catálogo público de productos | ![Catálogo público de productos](img/02_catalogo_productos.png) |
+| Listado y formulario de comentarios | ![Listado y formulario de comentarios](img/03_comentarios.png) |
+| Panel administrativo (tema personalizado) | ![Panel administrativo](img/04_admin_panel.png) |
+| Registro de venta con producto agotado | ![Registro de venta con producto agotado](img/05_registro_venta.png) |
+| Factura PDF individual (incluyendo agotado en Q 0.00) | ![Factura PDF individual](img/06_factura_pdf.png) |
+| Informe PDF de ventas seleccionadas | ![Informe PDF de ventas seleccionadas](img/07_ventas_seleccionadas_pdf.png) |
+| Informe PDF mensual de productos agotados | ![Informe PDF mensual de productos agotados](img/08_agotados_mensual_pdf.png) |
