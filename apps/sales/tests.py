@@ -197,6 +197,35 @@ class SalesDomainAndAdminTests(TestCase):
         self.assertEqual(pdf_response["Content-Type"], "application/pdf")
         self.assertTrue(pdf_response.content.startswith(b"%PDF-"))
 
+    def test_supervisor_can_save_sale_with_read_only_out_of_stock_inline(self):
+        self.client.force_login(self.supervisor)
+        add_url = reverse("admin:sales_sale_add")
+        get_response = self.client.get(add_url)
+        self.assertEqual(get_response.status_code, 200)
+
+        now_local = timezone.localtime(timezone.now())
+        payload = {
+            "date_time_0": now_local.strftime("%Y-%m-%d"),
+            "date_time_1": now_local.strftime("%H:%M:%S"),
+            "seller": self.seller.pk,
+            "customer": self.customer.pk,
+        }
+        for inline_admin_formset in get_response.context["inline_admin_formsets"]:
+            formset = inline_admin_formset.formset
+            prefix = formset.prefix
+            payload.update({
+                f"{prefix}-TOTAL_FORMS": str(formset.total_form_count()),
+                f"{prefix}-INITIAL_FORMS": str(formset.initial_form_count()),
+                f"{prefix}-MIN_NUM_FORMS": str(formset.min_num),
+                f"{prefix}-MAX_NUM_FORMS": str(formset.max_num),
+            })
+
+        response = self.client.post(add_url, data=payload)
+
+        self.assertEqual(response.status_code, 302)
+        sale = Sale.objects.get(customer=self.customer, seller=self.seller)
+        self.assertEqual(sale.details.count(), 0)
+
     def test_partial_stock_invoices_available_and_records_missing_as_out_of_stock(self):
         self.product_in_stock.stock = 2
         self.product_in_stock.save(update_fields=["stock"])

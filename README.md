@@ -40,12 +40,12 @@ Aplicación web desarrollada en **Django** y **PostgreSQL** para la gestión com
 
 ```bash
 cp .env.example .env
-# Configurar credenciales de PostgreSQL externo y DJANGO_SECRET_KEY en .env
+# Configurar una base exclusiva, credenciales de PostgreSQL y DJANGO_SECRET_KEY
 
-docker compose up -d --build --scale web=2
+docker compose -p supertienda up -d --build --scale web=1
 ```
 
-El contenedor `nginx` expone la aplicación balanceada en `http://127.0.0.1:8000` para integrarse con el virtual host [deploy/nginx/intecap-super-tienda.vmcunp.blog.conf](deploy/nginx/intecap-super-tienda.vmcunp.blog.conf) del Nginx principal de la VPS.
+El servicio `balancer` expone la aplicación en `http://127.0.0.1:8000` y usa el alias `supertienda-proxy` en la red Docker externa `infraestructura-net`. Esto permite integrarlo con un Nginx principal en Docker sin publicar otro puerto web ni colisionar con nombres de servicios existentes. Crea el registro DNS A del dominio hacia la IP pública de la VPS y configura TLS en el proxy después de que el DNS resuelva.
 
 ## Desarrollo Local y Pruebas
 

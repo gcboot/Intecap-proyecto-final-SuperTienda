@@ -176,7 +176,7 @@ class SaleAdmin(ProtectedDeleteAdminMixin, admin.ModelAdmin):
 
     def save_formset(self, request, form, formset, change):
         if formset.model is OutOfStockAttempt:
-            return
+            return super().save_formset(request, form, formset, change)
         instances = formset.save(commit=False)
         for deleted_obj in formset.deleted_objects:
             if isinstance(deleted_obj, SaleDetail):
